@@ -1,3 +1,5 @@
+import pandas as pd
+
 def pedidos_concluidos(df):
     return df[df['status']=='concluido'].copy()
 
@@ -28,3 +30,12 @@ def taxa_cancelamento(df):
 def receita_por_mes(df):
     validos=pedidos_concluidos(df)
     return (validos.groupby('mes', as_index=False)['receita'].sum().sort_values('mes'))
+
+def receita_diaria(df):
+    concluidos = df[df["status"] == "concluido"].copy()
+    concluidos["dia"] = concluidos["data"].astype(str)
+    return concluidos.groupby("dia", as_index=False)["receita"].sum()
+
+def categorias_mais_vendidas(df):
+    concluidos=df[df['status']=='concluido']
+    return (concluidos.groupby("categoria", as_index=False)["quantidade"].sum().sort_values("quantidade", ascending=False))

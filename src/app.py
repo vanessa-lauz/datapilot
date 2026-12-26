@@ -9,6 +9,8 @@ from metrics import (
     receita_total,
     ticket_medio,
     total_pedidos,
+    categorias_mais_vendidas,
+    receita_diaria
 )
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -18,8 +20,11 @@ CSV_PATH = PROJECT_DIR / "data_processed" / "sales_clean.csv"
 
 @st.cache_data
 def load_data():
-    target = CSV_PATH if CSV_PATH.exists() else PROJECT_DIR / "data" / "sales.csv"
-    return pd.read_csv(CSV_PATH, sep=";", decimal=",")
+    df = pd.read_csv(CSV_PATH, sep=";", decimal=",")
+    df.columns = df.columns.str.strip().str.lower()
+    if "data" in df.columns:
+        df["data"] = pd.to_datetime(df["data"], errors="coerce")
+    return df
 
 
 def data_chat(df: pd.DataFrame):
@@ -68,8 +73,9 @@ def main():
     df = load_data()
 
     with st.sidebar:
+        menu = st.radio("Menu", ["Painel", "Chat"])
         st.subheader(":material/tune: Controle")
-        st.caption("Filtre a visualização")
+        st.caption("Filtre a visualização dos gráficos selecionando as categorias")
         categories = st.pills(
             "Categorias",
             sorted(df["categoria"].unique()),
@@ -79,6 +85,9 @@ def main():
         )
 
     filtered_df = df[df["categoria"].isin(categories)] if categories else df
+    if menu == "Chat":
+        data_chat(filtered_df)
+        return
     data = receita_por_mes(filtered_df)
 
     with st.container(
@@ -150,9 +159,12 @@ def main():
             config={"displayModeBar": False, "scrollZoom": False},
         )
 
-    st.divider()
-    data_chat(filtered_df)
-
+    #st.divider()
+    #data_chat(filtered_df)
+    top = categorias_mais_vendidas(filtered_df)
+    st.plotly_chart(px.bar(top, x="categoria", y="quantidade", title="Categorias mais vendidas"))
 
 if __name__ == "__main__":
+    df = pd.read_csv(CSV_PATH, sep=";", decimal=",")
+    print(receita_diaria(df).head())
     main()
