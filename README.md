@@ -1,5 +1,5 @@
-# DataPilot
-Desafio de Projeto para conclusão do curso DIO "Santander - Dados com Python e IA".
+# Data Pilot
+
 Painel de vendas em Python com um chat que responde perguntas em português sobre os dados. A regra do projeto é: **o Python calcula, a IA só explica**.
 
 ## O que o projeto faz
@@ -32,7 +32,7 @@ pip install pandas streamlit plotly python-dotenv openrouter
 2. Copie o arquivo `.env.example` para `.env`.
 3. Preencha:
 
-``
+```
 OPENROUTER_API_KEY=sua_chave_aqui
 OPENROUTER_MODEL=openrouter/free
 ```
