@@ -1,0 +1,7 @@
+[project]
+name="data-pilot"
+version="0.1.0"
+description="Painel de análise de vendas em Python com assistente de IA"
+readme="README.md"
+requires-python=">=3.15.3"
+dependencies=["openrouter>=1.0.3", "pandas>=3.1.2", "pandas-stubs>=3.0.3.260530", "plotly>=7.3.0", "streamlit>=1.69.0"]
