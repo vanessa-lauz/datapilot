@@ -2,6 +2,10 @@
 
 Painel de vendas em Python com um chat que responde perguntas em português sobre os dados. A regra do projeto é: **o Python calcula, a IA só explica**.
 
+![Grafico](prints/grafico.png)
+![Chat](prints/chat.png)
+
+
 ## O que o projeto faz
 
 - Limpa os dados de vendas com pandas.
