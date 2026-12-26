@@ -165,6 +165,4 @@ def main():
     st.plotly_chart(px.bar(top, x="categoria", y="quantidade", title="Categorias mais vendidas"))
 
 if __name__ == "__main__":
-    df = pd.read_csv(CSV_PATH, sep=";", decimal=",")
-    print(receita_diaria(df).head())
     main()

@@ -45,7 +45,7 @@ O `.env` não deve ser enviado ao GitHub.
 
 ```
 python src/preprocess.py
-streamlit run src/app.py
+python -m streamlit run src/app.py
 ```
 
 O primeiro comando gera o CSV limpo. O segundo abre o app.
